@@ -1,0 +1,523 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+
+  <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+
+  <title>{% trans "Help" %} | Little Lemon {% trans "FAQ" %}</title>
+
+  <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+  
+  <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+  
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <link rel="stylesheet" href="{% static 'css/stylew.css' %}">
+  
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+
+  <style>
+    .header_section {
+      background-color: white;
+      box-shadow: 0 4px 4px -4px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      position: fixed; 
+      top: 0;
+      z-index: 2000; 
+    }
+
+    .User_option a:hover{
+      color: #4b525c !important;
+      border: 2px solid  #4b525c !important;
+      text-decoration: none;
+    }
+
+    .User_option a:focus{
+      color: #4b525c !important;
+      border: 2px solid #4b525c !important;
+      text-decoration: none;
+    }
+  </style>
+  
+</head>
+
+<body>
+  <header class="header_section">
+    <div class="container">
+
+      <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+
+          <span class="navbar-brand">
+            <a>
+              <img src="{% static 'img/logo.png' %}" style="max-width: 150px;">
+            </a>
+          </span>
+          
+         
+          <span class="User_option ml-auto" style="padding-top: 7px;">
+            <a href="{% url 'official' %}" data-toggle="modal" data-target="#Bn">
+              <i class="fa fa-user" aria-hidden="true"></i> {{ user.first_name }}
+            </a>
+          </span>
+
+          
+
+        </div>
+      </nav>
+
+
+      <div id="Bn" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel1" aria-hidden="true" style="">
+        <div class="modal-dialog modal-dialog-right" style="font-family: Arial !important; width: 300px; max-width: 90%;">
+          <div class="modal-content" style="border-radius: 25px;">
+            <div style="width: 95%; margin: 0 auto;">
+              <div class="modal-body">
+                <div class="dash">
+      
+                  <p style="margin-top: 15px;">
+                    <a href="{% url 'orders' %}">
+                      <span class="item">
+                        <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+                        <span>{% trans "Orders" %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+                  </p>
+      
+                  <p>
+                    <a href="{% url 'account' %}">
+                      <span class="item">
+                        <i class="fa fa-user" aria-hidden="true"></i>
+                        <span>{% trans "Account" %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+                  </p>
+      
+                  <p>
+                    <a href="{% url 'language' %}">
+                      <span class="item">
+                        <i class="fa fa-language" aria-hidden="true"></i>
+                        <span>{% trans "Language" %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+                  </p>
+      
+                  <p>
+                    <a href="{% url 'dashboard' %}">
+                      <span class="item">
+                        <img src="{% static 'img/home-1-svgrepo-com.svg' %}" style="width: 19px; height: 19px;">
+                        <span>{% trans "Dashboard" %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+                  </p>
+
+                  <p>
+
+                    <a href="{% url 'cart' %}">
+                      <span class="item">
+                        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                        <span>Cart {% if cart %}({{ cart | length }}){% endif %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+
+                  </p>
+      
+                  <p>
+                    <a href="{% url 'logout' %}">
+                      <span class="item">
+                        <i class="fa fa-sign-out" aria-hidden="true"></i>
+                        <span>{% trans "Log Out" %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+                  </p>
+      
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+    
+  </header> 
+
+  <section style="padding-bottom: 80px;">
+    
+    <div class="container" style="padding-top: 120px; padding-left:45px; padding-right:45px;">
+
+    
+      <div class="row" style="font-family: Arial !important;">
+
+        
+
+        <div class="col-12" style="padding-top: 10px;" id="hs"> 
+          <h2 style="font-weight:600; font-size:35px; font-family: Arial !important;">{% trans "Help & support" %}
+          </h2>
+          
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "Who are the couriers?" %}
+          </h4> 
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "Couriers are independent professionals connected to our platform. Together with a smartphone and their own vehicle, they're eager to help you with your tasks as quickly and effectively as possible." %}
+          </p> 
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "How do I place an order?" %}
+          </h4>
+          
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "Ordering your first Little Lemon is really easy. Just follow these steps:" %}
+          </p> 
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "(1) Buy something: from a restaurant or store. Choose from any of our partners in any of the categories." %}
+          </p>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "(2) Send something: with just a pick-up point and destination, you can use a courier to send anything." %}
+          </p>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "Follow the steps required for each option and once you are finished, a courier will accept your order and deliver it in minutes. If you need to add more than one delivery address, you'll need to place the order on our website:" %} <a href="{% url 'orders' %}" style="color: #4855fe; font-size: 20px; font-weight:800;">{% trans "Orders" %}</a> 
+          </p>
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "How much does delivery cost?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "The price of our service is optimized by distance, so the closer it is, the cheaper it is." %} 
+          </p>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "If you use the" %} "{% trans "Courier" %}” {% trans "category, the app calculates the distance between the pick-up point and delivery address and only shows the total delivery cost." %} 
+          </p>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "If you are ordering from one of the stores available on the app, you can see the item is price beforehand. There will be a pre-established delivery cost depending on our agreement with the store in question, which you can see by clicking on the store. So before you confirm the order, you will know the total cost of the service." %}
+          </p>
+
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "Occasionally, the price of the product may differ to what is shown on the app. If the price difference is less than 30%, Little Lemon will automatically proceed to buy the products for you. You'll be able to see the updated price once the courier uploads the receipt of the purchase. However, if the difference in price is over 30%, the courier will contact you to ask if you will still like to proceed with the purchase. (For night deliveries, there might be an extra service charge applied to each item price. The amount applied depends on the city and store, and you will see this surcharge when you are at the checkout stage in the app.)" %}
+          </p>
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "When is Little Lemon open?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "Many cities in which Little Lemon operates offer a 24/7 service. However, all stores have their own schedule so they might be closed despite Little Lemon being available. To guide you, open stores have a full colour picture whereas closed ones are in gray." %}
+          </p>
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "How do I schedule an order and change details of my scheduled order?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "Scheduling orders has never been easier! You can schedule your order and choose when you want it delivered, so that you receive it whenever is best for you!" %}
+            <br> 
+            {% trans "If you want to change details of your scheduled order or simply want to cancel it, you will need to go to your scheduled order and click on" %} "{% trans "Cancel order." %}" {% trans "You won't be charged for cancelling. Once the order is cancelled, place a new one with your required items and delivery details." %}
+          </p>
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "What can I order?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "You can buy and receive products as well as send deliveries or express messages within your city. Want us to go to the pharmacy for you? Need to buy a pair of shoes? Want something to eat? Need to ship a package? Forgot your keys...again?" %}
+            <br> 
+            {% trans "We mean it: Anything you want, delivered in minutes." %}
+          </p>
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "I want to return a product. What do I do?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "We connect your orders to couriers; they make the purchase in your name, so you continue being the purchaser and final user. Any returns or complaints about products should be made directly to the establishment." %} 
+          </p> 
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "What is Little Lemon?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "Little Lemon helps you get products in your city in minutes - just tell us what you want, where you want it, and we'll deliver it." %} 
+            <br> 
+            {% trans "What kind of products? Chargers, smoothies, groceries, food from your favourite restaurant…" %}
+            <br> 
+            {% trans "Any weird and wonderful thing you can think of! Anything in your city, delivered in minutes." %}
+          </p>
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "How do I change my email address?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "You can change the email address associated with your account on your profile details. Once updated, you will receive a verification alert. When confirmed, the new email will be changed immediately." %}
+          </p>
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "How do I change my password?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "You can change the password associated with your account on your profile details. Once updated, you will receive a notification alert. When confirmed, the new password will be changed immediately." %}
+          </p> 
+        </div>
+        
+        <div class="col-12" style="padding-top: 40px;" id="pay"> 
+          <h2 style="font-weight:600; font-size:35px; font-family: Arial !important;">{% trans "Methods of payment and incidents" %}
+          </h2>
+          
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "When will my order arrive?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "As long as you have an assigned courier, you can follow your order in real time and communicate with the courier if you have any questions." %}
+          </p>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "If you don't have an assigned courier, your order remains in the system pending allocation. If large delays are anticipated, we will notify you of this with a yellow message at the top of the app. If a courier hasn't been assigned to your order and you'd like to cancel, you can do this yourself from your current order at no extra cost." %}
+          </p>
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "I want to cancel my order. Will I be charged for cancellation?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "You can cancel orders but cancellation fees may apply." %}
+          </p>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "For food related orders, you'll be charged an amount depending on the following factors." %}
+            <br> 
+            {% trans "(1) If the store has already accepted and started to prepare your order, you'll be charged the price of the products." %}
+            <br> 
+            {% trans "(2) If a courier has already been assigned to your order, you'll be charged a cancellation fee." %}
+            <br> 
+            {% trans "(3) If the store has already accepted and started to prepare your order, and a courier has been assigned to deliver it, you'll be charged the price of the products and a cancellation fee." %}
+            <br> 
+            {% trans "(4) If the courier reaches the delivery area and finalises the order, you'll be charged the price of the products and the delivery fee. Please bear in mind, food related orders cannot be returned." %}
+          </p>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "For non-food related orders, you can cancel an order free of charge, up until a courier accepts your request. However, if you cancel after a courier has been assigned to your order, you'll be charged the total cost of the basic delivery service. If a courier has already picked up the order or is couriering at the time of cancellation, you can ask the courier if it's possible to return the product. If this happens, you'll still have to pay the full price of the products and delivery fee, as well as the cost of the return service. If the courier is able to return the product, the value of the product will be refunded back to you. To clarify: you'll be charged for the total cost of the delivery service, including the cost of the product and delivery fee, and the return service." %}
+          </p>
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "What if I just want to modify my order?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "If you want to change your order, you just have to contact your courier. From the moment a courier accepts your order, you can contact each other by phone to answer any queries that may arise." %}
+          </p>
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "What type of payment cards do you accept?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "We accept Visa, MasterCard, and American Express." %}
+          </p>
+
+          <h4 style="font-weight:800; font-family: Arial !important; color: #4b525c; font-size: 21px; padding-top: 40px"> 
+            {% trans "Is it safe to add my debit/credit card?" %}
+          </h4>
+
+          <p style="font-size: 20px; padding-top: 15px; color: #4b525c;">
+            {% trans "Our payment system through the app is completely safe. To further ensure your security, we avoid storing any banking data. We use the same payment platform that companies like Twitter, Shopify or Instacart use." %}
+          </p>
+        </div> 
+
+      </div> 
+    </div> 
+  </section>
+
+
+
+  <footer class="footer_section">
+    <div class="container">
+
+      <nav class="navbar navbar-expand-lg" style="padding-top: 0px">
+        <div class="container-fluid">
+
+          <span class="navbar-brand">
+            <a>
+              <img src="{% static 'img/logo.png' %}" style="max-width: 150px;">
+            </a>
+          </span>
+        </div> 
+        </nav> 
+
+      <br>
+      <br>
+
+      <div class="row">
+        <div class="col-6 col-sm-6 col-md-4 col-lg-4">
+          <h3 style="font-weight:bold">
+            <span>{% trans "Links of" %}</span> <br> {% trans "Interest" %}
+          </h3>
+
+          <p>
+            <a href="">
+              {% trans "About us" %}
+            </a>
+          </p> 
+
+          <p>
+            <a href="">
+              {% trans "FAQ" %}
+            </a>
+          </p>
+
+          <p>
+            <a href="">
+              {% trans "Blog" %}
+            </a>
+          </p>
+
+          <p>
+            <a href="">
+              {% trans "Contact us" %}
+            </a>
+          </p>
+
+          <p>
+            <a href="">
+              {% trans "Security" %}
+            </a>
+          </p>
+
+        </div>
+
+        <div class="col-6 col-sm-6 col-md-4 col-lg-4">
+          <h3 style="font-weight:bold">
+            <span>{% trans "Follow" %}</span> <br> {% trans "Us" %}
+          </h3>
+
+          <p>
+            <a href="">
+              Facebook
+              <i class="fa fa-facebook" aria-hidden="true"></i>
+            </a>
+          </p>
+
+          <p> 
+            <a href="">
+              Twitter
+              <i class="fa fa-twitter" aria-hidden="true"></i>
+            </a>
+          </p>
+          
+          <p> 
+            <a href="">
+              Instagram
+              <i class="fa fa-instagram" aria-hidden="true"></i>
+            </a>
+          </p>
+        </div>
+
+        <div class="col-6 col-sm-6 col-md-4 col-lg-4">
+          <h3 style="font-weight:bold">
+            <span> {% trans "Get the" %}</span> <br>
+            Little Lemon
+          </h3>
+
+          <p> 
+            <a href="">
+              <img src="{% static 'img/app_store.png' %}" style="max-width: 150px" alt="">
+            </a>
+          </p> 
+
+           
+
+          <p>
+            <a href="" class="mr-1">
+              <img src="{% static 'img/google_play.png' %}" style="max-width: 150px" alt="">
+            </a> 
+          </p> 
+          
+
+          <p>
+            <a href="">
+              {% trans "TERMS & CONDITION" %}
+            </a>
+          </p>
+
+
+          <p>
+            <a href="">
+              {% trans "PRIVACY POLICY" %}
+            </a>
+          </p>
+
+          <p>
+            <a href=""> 
+              {% trans "COOKIES POLICY" %}
+            </a>
+          </p>
+
+          <p>
+            <a href="">
+              {% trans "COMPLIANCE" %}
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <p style="padding-bottom: 45px; font-weight: bold">
+          &copy; {% trans "2024 All Rights Reserved By" %} Halilu Daksiri
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/jquery-3.5.1.min.js' %}"></script>
+
+
+  <script  src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+
+  <script>
+    
+    
+    
+    
+    
+  </script>
+   
+
+</body>
+
+</html>

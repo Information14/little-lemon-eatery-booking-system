@@ -1,0 +1,632 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+
+  <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+
+  <title>{% trans "Dashboard" %}</title>
+
+  <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+  
+  <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+  
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <link rel="stylesheet" href="{% static 'css/stylew.css' %}">
+  
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+
+  <style>
+    .popup-message {
+      position: fixed;
+      right: -100%;  
+      top: 100px;
+      background-color: #4855fe;
+      color: white;
+      padding: 10px;
+      font-size: 18px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+      transition: right 0.5s ease-in-out;  
+      z-index: 1000;
+  }
+
+  .popup-message.show {
+      right: 20px;
+  }
+  </style> 
+  
+</head>
+
+<body>
+
+
+  <div class="hero_area page-hero bg-image" style="background-image: url({% static 'img/hero-bg.jpg' %});">
+
+    <header class="header_section">
+      <div class="container">
+
+        <nav class="navbar navbar-expand-lg">
+          <div class="container-fluid">
+
+            <span class="navbar-brand">
+              <a>
+                <img src="{% static 'img/logo.png' %}" style="max-width: 150px;">
+              </a>
+            </span>
+            
+           
+            <span class="User_option ml-auto" style="padding-top: 7px;">
+              <a href="{% url 'official' %}" data-toggle="modal" data-target="#Bn">
+                <i class="fa fa-user" aria-hidden="true"></i> {{ user.first_name }}
+              </a>
+            </span>
+
+          </div>
+        </nav>
+        
+      </div>
+
+      
+
+      <div id="Bn" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel1" aria-hidden="true" style="">
+        <div class="modal-dialog modal-dialog-right" style="font-family: Arial !important; width: 300px; max-width: 100%;">
+          <div class="modal-content" style="border-radius: 25px;">
+            <div style="width: 95%; margin: 0 auto;">
+              <div class="modal-body">
+                <div class="dash">
+      
+                  <p style="margin-top: 15px;">
+                    <a href="{% url 'orders' %}">
+                      <span class="item">
+                        <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+                        <span>{% trans "Orders" %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+                  </p>
+      
+                  <p>
+                    <a href="{% url 'account' %}">
+                      <span class="item">
+                        <i class="fa fa-user" aria-hidden="true"></i>
+                        <span>{% trans "Account" %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+                  </p>
+      
+                  <p>
+                    <a href="{% url 'language' %}">
+                      <span class="item">
+                        <i class="fa fa-language" aria-hidden="true"></i>
+                        <span>{% trans "Language" %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+                  </p>
+      
+                  <p>
+                    <a href="{% url 'faq' %}">
+                      <span class="item">
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                        <span>{% trans "FAQ" %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+                  </p>
+
+                  <p>
+
+                    <a href="{% url 'cart' %}">
+                      <span class="item">
+                        <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
+                        <span>Cart {% if cart %}({{ cart | length }}){% endif %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+
+                  </p>
+
+                  
+      
+                  <p>
+                    <a href="{% url 'logout' %}">
+                      <span class="item">
+                        <i class="fa fa-sign-out" aria-hidden="true"></i>
+                        <span>{% trans "Log Out" %}</span>
+                      </span>
+                      <span class="forward">
+                        <img src="{% static 'img/icons8-forward-50.png' %}" alt="Forward icon">
+                      </span>
+                    </a>
+                  </p>
+      
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      
+
+    </header>
+    <!-- end header section -->
+
+    <!-- slider section -->
+    <section class="slider_section">
+      <div class="container ">
+        <div class="row">
+
+          <div class="col-lg-10 mx-auto">
+
+            <div class="detail-box">
+              <h1>{% trans "SPECIAL OFFER" %}</h1>
+              <p style="font-family: Arial !important;">
+                30% {% trans "Off This Weekend" %}
+              </p>
+            </div>
+
+            <div class="find_container ">
+              <div class="container">
+                <div class="row">
+                  <div class="col">
+
+                    <div class="form-row">
+
+                      <div class="form-group col-lg-7 col-md-7" style="position: relative; display: flex; align-items: center; width: 100%;">
+                        <i class="fa fa-map-marker" aria-hidden="true" style="position: absolute; left: 22px; font-size: 25px; font-weight: bold; pointer-events: none; color: white;"></i>
+                        <input type="text" class="form-control" id="inputHotel" name="inputHotel" placeholder="{% trans "What's your address?" %}" style="padding-left: 40px; color: white; font-family: Arial !important;">
+                      </div>
+                      
+                      <div class="form-group col-lg-4 col-md-4">
+                        <div class="btn-box">
+                          <button class="btn" type="button" style="font-family: Arial !important;">{% trans "Use current location" %}</button>
+                        </div>
+                      </div>
+
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+
+      <!--
+      <div class="slider_container">
+        <div class="item">
+          <div class="img-box">
+            <img src="{% static 'img/grill.jpg' %}" alt="" />
+          </div>
+        </div>
+        <div class="item">
+          <div class="img-box">
+            <img src="{% static 'img/salad.jpg' %}" alt="" />
+          </div>
+        </div>
+        <div class="item">
+          <div class="img-box">
+            <img src="{% static 'img/Bruschetta.jpg' %}" alt="" />
+          </div>
+        </div>
+      </div>
+
+    -->
+
+      
+    </section>
+    <!-- end slider section -->
+  </div>
+
+
+
+  <!-- recipe section -->
+
+  <section class="food_section">
+
+    <div class="container">
+
+      <div class="heading_container heading_center">
+        <h2>
+          {% trans "Stores You Might Like" %}
+        </h2>
+      </div>
+
+      {% if messages %}
+        <div id="popup-message" class="popup-message">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+      {% endif %}
+
+      
+        <div class="row custom-spacing">
+        {% for product in products %}
+          <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+            <div class="box">
+              
+              
+              <a href="{% url 'add_to_cart' product.id %}">
+
+                <div class="img-box">
+                  <img src="{{ product.get_thumbnail }}" alt="">
+                </div>
+
+                <div class="detail-box">
+                  <h5>
+                    {{ product.name }}
+                  </h5>
+  
+                  <span class="options">
+                    
+                    &#8358;{{ product.price }}
+                    
+                  </span>
+                  
+                </div>
+
+              </a>
+
+              
+            </div>
+          </div>
+        {% endfor %}
+        </div>
+      
+
+    </div>
+  </section>
+
+
+  <section class="food_section layout_padding">
+    <div class="">
+      <div class="container ">
+        <div class="heading_container heading_center psudo_white_primary mb_45">
+          <h2>
+            {% trans "Our Top Categories" %}
+          </h2>
+        </div>
+        <div class="row" style="font-family: Arial !important;">
+          <div class="col-4 col-sm-4 col-md-3 col-lg-2">
+            <div class="btn-box">
+              <a style="cursor:pointer">
+                {% trans "Chicken" %} 
+              </a>
+            </div>
+          </div>
+
+          <div class="col-4 col-sm-4 col-md-3 col-lg-2">
+            <div class="btn-box">
+              <a style="cursor:pointer">
+                {% trans "Pasta" %} 
+              </a>
+            </div>
+          </div>
+
+          <div class="col-4 col-sm-4 col-md-3 col-lg-2">
+            <div class="btn-box">
+              <a style="cursor:pointer">
+                {% trans "Locals" %}
+              </a>
+            </div>
+          </div>
+
+          <div class="col-4 col-sm-4 col-md-3 col-lg-2">
+            <div class="btn-box">
+              <a style="cursor:pointer">
+                {% trans "Shawarma" %} 
+              </a>
+            </div>
+          </div>
+
+          <div class="col-4 col-sm-4 col-md-3 col-lg-2">
+            <div class="btn-box">
+              <a style="cursor:pointer">
+                {% trans "Burgers" %} 
+              </a>
+            </div>
+          </div>
+
+          <div class="col-4 col-sm-4 col-md-3 col-lg-2">
+            <div class="btn-box">
+              <a style="cursor:pointer">
+                {% trans "Native" %}
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+        
+
+  <!-- about section -->
+
+  <section class="about_section layout_padding">
+    <div class="container">
+
+      <div class="row">
+
+
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+
+          <div class="heading_container">
+
+            <h2>
+              {% trans "About" %} Little Lemon 
+            </h2>
+          </div>
+
+          <p> 
+
+            {% trans "Based in Chicago, Illinois, Little Lemon is a family owned Mediterranean restaurant, focused on traditional recipes served with a modern twist." %}
+            
+            <br> 
+            
+            {% trans "Little Lemon is owned by two Italian brothers, Mario and Adrian, who moved to the United States to pursue their shared dream of owning a restaurant." %} 
+          </p>
+
+
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+
+          <div class="img-box">
+            <img src="{% static 'img/mario-and-adrian.jpg' %}" style="border-radius: 0 0 0 50px;" alt="">
+          </div>
+        
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- end about section -->
+
+
+
+  <!-- client section -->
+
+  <section class="client_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center psudo_white_primary mb_45">
+        <h2>
+          {% trans "Testimonial" %}
+        </h2>
+      </div>
+      <div class="row custom-spacing" style="font-family: Arial !important;">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+          <div class="item">
+            <div class="box">
+              <div class="detail-box">
+                <i class="fa fa-quote-left" aria-hidden="true"></i>
+                <h4>
+                  Andrew Halilu
+                </h4>
+                <p>
+                  "{% trans "Booking a table was so easy and convenient! The real-time availability feature saved me so much time." %}"
+                </p>
+              </div>
+              <div class="img-box">
+                <img src="{% static 'img/image3.jpeg' %}" alt="" class="box-img">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+          <div class="item">
+            <div class="box">
+              <div class="detail-box">
+                <i class="fa fa-quote-left" aria-hidden="true"></i>
+                <h4>
+                  Amina Idris
+                </h4>
+                <p>
+                  "{% trans "The restaurant reservation process was seamless. I loved being able to select the perfect table." %}"
+                </p>
+              </div>
+              <div class="img-box">
+                <img src="{% static 'img/image11.jpeg' %}" alt="" class="box-img">
+              </div>
+            </div>
+          </div>
+        
+
+        </div>
+
+         
+          
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="footer_section">
+    <div class="container">
+
+      <nav class="navbar navbar-expand-lg" style="padding-top: 0px">
+        <div class="container-fluid">
+
+          <span class="navbar-brand">
+            <a>
+              <img src="{% static 'img/logo.png' %}" style="max-width: 150px;">
+            </a>
+          </span>
+        </div> 
+        </nav> 
+
+      <br>
+      <br>
+
+      <div class="row">
+        <div class="col-6 col-sm-6 col-md-4 col-lg-4">
+          <h3 style="font-weight:bold">
+            <span>{% trans "Links of" %}</span> <br> {% trans "Interest" %}
+          </h3>
+
+          <p>
+            <a href="">
+              {% trans "About us" %}
+            </a>
+          </p> 
+
+          <p>
+            <a href="">
+              {% trans "FAQ" %}
+            </a>
+          </p>
+
+          <p>
+            <a href="">
+              {% trans "Blog" %}
+            </a>
+          </p>
+
+          <p>
+            <a href="">
+              {% trans "Contact us" %}
+            </a>
+          </p>
+
+          <p>
+            <a href="">
+              {% trans "Security" %}
+            </a>
+          </p>
+
+        </div>
+
+        <div class="col-6 col-sm-6 col-md-4 col-lg-4">
+          <h3 style="font-weight:bold">
+            <span>{% trans "Follow" %}</span> <br> {% trans "Us" %}
+          </h3>
+
+          <p>
+            <a href="">
+              Facebook
+              <i class="fa fa-facebook" aria-hidden="true"></i>
+            </a>
+          </p>
+
+          <p> 
+            <a href="">
+              Twitter
+              <i class="fa fa-twitter" aria-hidden="true"></i>
+            </a>
+          </p>
+          
+          <p> 
+            <a href="">
+              Instagram
+              <i class="fa fa-instagram" aria-hidden="true"></i>
+            </a>
+          </p>
+        </div>
+
+        <div class="col-6 col-sm-6 col-md-4 col-lg-4">
+          <h3 style="font-weight:bold">
+            <span> {% trans "Get the" %}</span> <br>
+            Little Lemon
+          </h3>
+
+          <p> 
+            <a href="">
+              <img src="{% static 'img/app_store.png' %}" style="max-width: 150px" alt="">
+            </a>
+          </p> 
+
+           
+
+          <p>
+            <a href="" class="mr-1">
+              <img src="{% static 'img/google_play.png' %}" style="max-width: 150px" alt="">
+            </a> 
+          </p> 
+          
+
+          <p>
+            <a href="">
+              {% trans "TERMS & CONDITION" %}
+            </a>
+          </p>
+
+
+          <p>
+            <a href="">
+              {% trans "PRIVACY POLICY" %}
+            </a>
+          </p>
+
+          <p>
+            <a href=""> 
+              {% trans "COOKIES POLICY" %}
+            </a>
+          </p>
+
+          <p>
+            <a href="">
+              {% trans "COMPLIANCE" %}
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <p style="padding-bottom: 45px; font-weight: bold">
+          &copy; {% trans "2024 All Rights Reserved By" %} Halilu Daksiri
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/jquery-3.5.1.min.js' %}"></script>
+
+  <script  src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let popup = document.getElementById("popup-message");
+
+        if (popup && popup.innerHTML.trim() !== "") {  
+            setTimeout(() => {
+                popup.classList.add("show");  
+            }, 1000);  
+
+            setTimeout(() => {
+                popup.classList.remove("show");  
+            }, 5000);
+        }
+    });
+  </script>
+
+</body>
+
+</html>
